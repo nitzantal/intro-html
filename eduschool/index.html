@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduSchool</title>
+<meta name="claude:search" content="בית ספר דיגיטלי לכיתה ג׳ בעברית: שיעורים בחשבון, עברית, אנגלית ומדעים עם שאלות אמריקאיות, משחק כפל נגד השעון, מערכת שעות, ציונים, תגים ושיעורי בית. צוברים כוכבים וגביעים על כל תשובה נכונה. עיצוב צבעוני וידידותי לילדים עם ציור של בית ספר.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff8e6;--card:#ffffff;--ink:#1d2350;--mute:#5a5f80;--sun:#ffc933;--line:#f0e2bb;--blue:#2f6bff;--coral:#ff5a5f;--math:#2f6bff;--heb:#ff8a1f;--eng:#e0457b;--sci:#1fa774}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14183a;--card:#1f2552;--ink:#f3f1ff;--mute:#b9bce0;--sun:#2a3170;--line:#323a78}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14183a;--card:#1f2552;--ink:#f3f1ff;--mute:#b9bce0;--sun:#2a3170;--line:#323a78}
+*{box-sizing:border-box;min-width:0}
+.opts{grid-template-columns:1fr 1fr}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,"Arial Hebrew",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+h1,h2,h3{line-height:1.1;margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(16px,4vw)}
+header{background:var(--ink);color:var(--bg);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;color:inherit;text-decoration:none;margin-inline-end:auto}
+.logo b{color:var(--sun)}
+:root .logo b{color:#ffc933}
+.chip{background:#ffc933;color:#1d2350;border-radius:99px;padding:4px 12px;font-weight:700;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;width:100%}
+nav a{flex:none;color:inherit;text-decoration:none;padding:6px 12px;border-radius:99px;font-size:15px;opacity:.85}
+nav a.on{background:#ffc933;color:#1d2350;opacity:1;font-weight:700}
+.hero{background:var(--sun);padding:28px 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.hero p{margin:8px 0 16px;font-size:18px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.stat{background:var(--card);border-radius:18px;padding:10px 16px;min-width:96px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.stat b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.stat span{font-size:14px;color:var(--mute)}
+.name{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.name input{width:180px}
+.btn{background:var(--ink);color:var(--bg);font-weight:700}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+svg.school{width:100%;height:auto;display:block}
+section{padding:32px 0}
+section h2{font-size:clamp(26px,3.4vw,34px);font-weight:800;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.sub{border-radius:22px;padding:20px;color:#fff;text-align:start;display:flex;flex-direction:column;gap:6px;min-height:170px;position:relative;overflow:hidden}
+.sub .ic{font-size:38px;line-height:1}
+.sub h3{font-size:26px;font-weight:800}
+.sub small{font-size:15px;opacity:.95}
+.sub .go{margin-top:auto;background:rgba(255,255,255,.25);border-radius:99px;padding:4px 14px;align-self:flex-start;font-weight:700}
+.sub .bar{height:8px;background:rgba(255,255,255,.3);border-radius:9px;overflow:hidden}
+.sub .bar i{display:block;height:100%;background:#fff}
+.act{background:var(--card);border-radius:20px;padding:18px;text-align:start;display:flex;gap:14px;align-items:center;border:2px solid var(--line)}
+.act .ic{font-size:32px;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--bg);flex:none}
+.act h3{font-size:19px}.act p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.view{display:none}.view.on{display:block}
+.panel{background:var(--card);border-radius:24px;padding:clamp(18px,3vw,32px);border:2px solid var(--line)}
+.qtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px;font-weight:700}
+.prog{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:20px}
+.prog i{display:block;height:100%;background:var(--c,var(--blue));transition:width .3s}
+.passage{background:var(--bg);border-radius:16px;padding:14px 18px;margin-bottom:16px;font-size:18px;line-height:1.7}
+.q{font-size:clamp(22px,3vw,30px);font-weight:700;margin-bottom:18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts button{background:var(--bg);border:3px solid var(--line);font-size:21px;font-weight:600;min-height:64px}
+.opts button.ok{background:#1fa774;border-color:#1fa774;color:#fff}
+.opts button.no{background:var(--coral);border-color:var(--coral);color:#fff}
+.fb{min-height:36px;margin:14px 0 6px;font-size:20px;font-weight:700}
+.big{font-size:clamp(54px,9vw,90px);font-weight:800;line-height:1}
+.center{text-align:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.day{background:var(--card);border-radius:18px;padding:14px;border:2px solid var(--line)}
+.day.today{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral)}
+.day h3{font-size:20px;margin-bottom:8px}
+.day ol{margin:0;padding-inline-start:20px}
+.day li{padding:2px 0}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.gr{display:grid;gap:12px}
+.gl{display:grid;grid-template-columns:110px minmax(0,1fr) 60px;gap:12px;align-items:center;font-weight:600}
+.gl .bar{height:22px;background:var(--line);border-radius:11px;overflow:hidden}
+.gl .bar i{display:block;height:100%;border-radius:11px}
+.gl b{font-size:22px;text-align:end}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:24px}
+.badge{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.badge .ic{font-size:40px}.badge.off{opacity:.4;filter:grayscale(1)}
+.badge b{display:block}.badge span{font-size:14px;color:var(--mute)}
+.hw{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.hw li{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:8px 12px}
+.hw input[type=checkbox]{width:26px;height:26px;min-height:0;accent-color:#1fa774;flex:none}
+.hw label{flex:1}
+.hw li.done label{text-decoration:line-through;color:var(--mute)}
+.hw .x{background:transparent;color:var(--mute);min-width:44px;padding:0}
+.add{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.add input{flex:1}
+.timer{font-size:30px;font-weight:800;color:var(--coral)}
+footer{background:var(--ink);color:var(--bg);padding:20px 0;font-size:15px;margin-top:24px}
+.pop{position:fixed;inset-inline:0;top:80px;margin:auto;width:max-content;background:#ffc933;color:#1d2350;font-weight:800;padding:10px 20px;border-radius:99px;box-shadow:0 6px 20px rgba(0,0,0,.2);z-index:9;opacity:0;transition:opacity .3s;pointer-events:none}
+.pop.on{opacity:1}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.opts button{font-size:19px}.gl{grid-template-columns:80px minmax(0,1fr) 50px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home">🏫 Edu<b>School</b></a>
+    <span class="chip" id="hStars">⭐ 0</span>
+    <nav id="nav">
+      <a href="#home">בית</a><a href="#math">חשבון</a><a href="#hebrew">עברית</a><a href="#english">אנגלית</a><a href="#science">מדעים</a>
+      <a href="#game">משחק</a><a href="#practice">תרגול</a><a href="#schedule">מערכת שעות</a><a href="#grades">ציונים</a><a href="#homework">שיעורי בית</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="view" id="v-home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1 id="hello">ברוכה הבאה!</h1>
+        <p>בית הספר הדיגיטלי שלך · לומדים, משחקים ומתקדמים</p>
+        <form class="name" id="nameForm">
+          <label for="nameIn" style="align-self:center">איך קוראים לך?</label>
+          <input id="nameIn" maxlength="20" autocomplete="off">
+          <button class="btn">שמירה</button>
+        </form>
+        <div class="stats">
+          <div class="stat"><b id="sStars">0</b><span>⭐ כוכבים</span></div>
+          <div class="stat"><b id="sCups">0</b><span>🏆 גביעים</span></div>
+          <div class="stat"><b>ג׳</b><span>📚 כיתה</span></div>
+        </div>
+      </div>
+      <svg class="school" viewBox="0 0 520 300" aria-label="ציור של בית ספר עם שמש ועץ">
+        <circle cx="440" cy="62" r="40" fill="#fff3b0"/><circle cx="440" cy="62" r="30" fill="#ffe066"/>
+        <ellipse cx="260" cy="300" rx="300" ry="34" fill="#7ccf6a"/>
+        <ellipse cx="260" cy="296" rx="210" ry="12" fill="#5fb752"/>
+        <rect x="120" y="130" width="280" height="160" rx="6" fill="#ff7a59"/>
+        <rect x="260" y="130" width="140" height="160" fill="#e85f44"/>
+        <path d="M100 140 L260 60 L420 140 Z" fill="#2f6bff"/><path d="M260 60 L420 140 L260 140Z" fill="#2253d1"/>
+        <rect x="230" y="20" width="60" height="70" fill="#ffd2c2"/><path d="M220 24 L260 0 L300 24Z" fill="#2253d1"/>
+        <circle cx="260" cy="54" r="18" fill="#fff"/><path d="M260 54 V42 M260 54 L270 58" stroke="#1d2350" stroke-width="3" stroke-linecap="round"/>
+        <line x1="260" y1="0" x2="260" y2="-30" stroke="#1d2350" stroke-width="3"/>
+        <g fill="#bfe3ff" stroke="#fff" stroke-width="4">
+          <rect x="140" y="160" width="46" height="40" rx="4"/><rect x="334" y="160" width="46" height="40" rx="4"/>
+          <rect x="140" y="220" width="46" height="40" rx="4"/><rect x="334" y="220" width="46" height="40" rx="4"/>
+        </g>
+        <path d="M228 290 V226 a32 32 0 0 1 64 0 V290Z" fill="#1d2350"/><circle cx="280" cy="262" r="4" fill="#ffc933"/>
+        <rect x="200" y="150" width="120" height="30" rx="8" fill="#fff"/>
+        <text x="260" y="172" text-anchor="middle" font-family="Rubik,Arial" font-weight="800" font-size="20" fill="#1d2350">EduSchool</text>
+        <rect x="455" y="190" width="14" height="100" fill="#8a5a3b"/>
+        <circle cx="462" cy="180" r="42" fill="#3fae4f"/><circle cx="440" cy="196" r="26" fill="#2f9a40"/><circle cx="486" cy="168" r="22" fill="#5cc76a"/>
+        <rect x="40" y="200" width="6" height="92" fill="#1d2350"/><path d="M46 204 h44 l-10 14 l10 14 h-44Z" fill="#ff5a5f"/>
+      </svg>
+    </div>
+  </div>
+  <section><div class="wrap">
+    <h2>📚 מקצועות הלימוד</h2>
+    <div class="grid" id="subs"></div>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap">
+    <h2>🎮 מה עושים עכשיו?</h2>
+    <div class="grid" id="acts"></div>
+  </div></section>
+</div>
+
+<div class="view" id="v-quiz"><section><div class="wrap"><div class="panel" id="quiz"></div></div></section></div>
+
+<div class="view" id="v-game"><section><div class="wrap">
+  <h2>🎮 מירוץ הכפל</h2>
+  <div class="panel" id="game"></div>
+</div></section></div>
+
+<div class="view" id="v-schedule"><section><div class="wrap">
+  <h2>🗓️ מערכת שעות</h2>
+  <div class="days" id="days"></div>
+  <p class="note">מערכת לדוגמה. היום מסומן במסגרת אדומה.</p>
+</div></section></div>
+
+<div class="view" id="v-grades"><section><div class="wrap">
+  <h2>🏅 ציונים ותעודות</h2>
+  <div class="panel"><div class="gr" id="grs"></div><p class="note">הציון הוא אחוז התשובות הנכונות בכל מקצוע.</p></div>
+  <div class="badges" id="bdg"></div>
+  <div class="row"><button class="btn alt" id="reset">איפוס כל ההתקדמות</button></div>
+</div></section></div>
+
+<div class="view" id="v-homework"><section><div class="wrap">
+  <h2>📝 שיעורי בית</h2>
+  <div class="panel">
+    <ul class="hw" id="hw"></ul>
+    <form class="add" id="hwForm"><label for="hwIn" class="note" style="width:100%;margin:0">משימה חדשה</label><input id="hwIn" placeholder="למשל: לקרוא פרק בספר" maxlength="80"><button class="btn">הוספה</button></form>
+    <p class="note">על כל משימה שמסיימים מקבלים 2 כוכבים.</p>
+  </div>
+</div></section></div>
+</main>
+
+<footer><div class="wrap">EduSchool · בית ספר דיגיטלי לכיתה ג׳ · ההתקדמות נשמרת בדפדפן הזה בלבד</div></footer>
+<div class="pop" id="pop"></div>
+
+<script>
+{
+const K='eduschool-v1';
+const SUBJ={
+  math:{n:'חשבון',ic:'🔢',d:'כפל, חילוק ובעיות מילוליות',c:'var(--math)'},
+  hebrew:{n:'עברית',ic:'📖',d:'הבנת הנקרא ודקדוק',c:'var(--heb)'},
+  english:{n:'אנגלית',ic:'🇬🇧',d:'מילים ומשפטים',c:'var(--eng)'},
+  science:{n:'מדעים',ic:'🌱',d:'הטבע, הגוף והעולם',c:'var(--sci)'}
+};
+const def=()=>({stars:0,name:'',best:0,perfect:0,sub:{math:{c:0,t:0},hebrew:{c:0,t:0},english:{c:0,t:0},science:{c:0,t:0}},
+  hw:[{id:1,t:'חשבון: דף עבודה בלוח הכפל',done:false,paid:false},{id:2,t:'עברית: לקרוא סיפור ולענות על 3 שאלות',done:false,paid:false},{id:3,t:'אנגלית: לחזור על 5 מילים חדשות',done:false,paid:false}]});
+let S;
+try{S=Object.assign(def(),JSON.parse(localStorage.getItem(K))||{})}catch(e){S=def()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+try{window.claude.hot.snapshot(()=>S)}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuf(a).slice(0,n);
+let popT;
+const pop=t=>{const p=$('pop');p.textContent=t;p.classList.add('on');clearTimeout(popT);popT=setTimeout(()=>p.classList.remove('on'),1400)};
+const addStars=n=>{const before=Math.floor(S.stars/25);S.stars+=n;save();paint();if(Math.floor(S.stars/25)>before)pop('🏆 קיבלת גביע חדש!')};
+
+/* ---------- questions ---------- */
+const numOpts=(x)=>{const s=new Set([x]);const c=shuf([x+1,x-1,x+2,x-2,x+10,x-10,x+5]);for(const v of c){if(s.size>=4)break;if(v>=0)s.add(v)}return shuf([...s]).map(String)};
+const opts=(a,ds)=>shuf([a,...pick(ds.filter(d=>d!==a),3)]);
+const NAMES=['דנה','יואב','מאיה','עומר','נועה','איתי','שירה','אורי'];
+const GEN={
+  math(){
+    const t=R(0,4),a=R(2,10),b=R(2,10),nm=NAMES[R(0,7)];
+    if(t<=1)return{q:`${a} × ${b} = ?`,a:String(a*b),o:numOpts(a*b)};
+    if(t==2)return{q:`${a*b} : ${b} = ?`,a:String(a),o:numOpts(a)};
+    if(t==3){const k=R(0,2);
+      if(k==0)return{q:`ל${nm} יש ${a} שקיות, ובכל שקית ${b} סוכריות. כמה סוכריות יש בסך הכול?`,a:String(a*b),o:numOpts(a*b)};
+      if(k==1)return{q:`${a*b} תלמידים התחלקו ל־${b} קבוצות שוות. כמה תלמידים יש בכל קבוצה?`,a:String(a),o:numOpts(a)};
+      const c=R(1,a*b-1);return{q:`בגינה יש ${a} שורות, ובכל שורה ${b} פרחים. קטפו ${c} פרחים. כמה פרחים נשארו?`,a:String(a*b-c),o:numOpts(a*b-c)}}
+    const x=R(120,890),y=R(15,99),p=R(0,1);
+    return p?{q:`${x} + ${y} = ?`,a:String(x+y),o:numOpts(x+y)}:{q:`${x} − ${y} = ?`,a:String(x-y),o:numOpts(x-y)};
+  },
+  hebrew:null,english:null,science:null
+};
+const PASSAGE='לנועה יש כלבה קטנה בשם לולה. בכל בוקר, לפני בית הספר, נועה יוצאת עם לולה לטיול בפארק. לולה אוהבת לרוץ אחרי כדור אדום. ביום שישי ירד גשם חזק, ולכן נועה ולולה נשארו בבית ושיחקו במחבואים.';
+const HEB=[
+  {p:1,q:'מה שם הכלבה של נועה?',a:'לולה',d:['נועה','מיצי','בובה']},
+  {p:1,q:'מתי נועה יוצאת עם הכלבה לטיול?',a:'בכל בוקר',d:['בכל ערב','רק בשבת','בצהריים']},
+  {p:1,q:'אחרי מה לולה אוהבת לרוץ?',a:'כדור אדום',d:['חתול','ציפור','כדור כחול']},
+  {p:1,q:'למה הן נשארו בבית ביום שישי?',a:'כי ירד גשם חזק',d:['כי היה חם','כי לולה הייתה חולה','כי היה חג']},
+  {p:1,q:'מה הן עשו בבית?',a:'שיחקו במחבואים',d:['ציירו','אפו עוגה','ישנו']},
+  {q:'מה הרבים של המילה "ילד"?',a:'ילדים',d:['ילדות','ילדה','ילדון']},
+  {q:'מה הרבים של המילה "שולחן"?',a:'שולחנות',d:['שולחנים','שולחניות','שולחנה']},
+  {q:'מה הרבים של המילה "עיפרון"?',a:'עפרונות',d:['עיפרונים','עפרונים','עיפרונה']},
+  {q:'מה ההפך של "גדול"?',a:'קטן',d:['גבוה','רחב','חזק']},
+  {q:'מה ההפך של "שמח"?',a:'עצוב',d:['צוחק','שקט','עייף']},
+  {q:'מה ההפך של "למעלה"?',a:'למטה',d:['לצד','קדימה','בפנים']},
+  {q:'איזו מילה היא פועל (מילה של פעולה)?',a:'רץ',d:['שולחן','ירוק','שמש']},
+  {q:'השלימו: "אתמול אני ___ לים."',a:'הלכתי',d:['הולך','אלך','הולכים']},
+  {q:'איך אומרים "תלמיד" בלשון נקבה?',a:'תלמידה',d:['תלמידות','תלמידים','תלמידון']},
+  {q:'איזה סימן שמים בסוף שאלה?',a:'?',d:['.','!',',']},
+  {q:'כמה הברות יש במילה "מַחְבֶּרֶת"?',a:'3',d:['2','4','5']}
+];
+const VOC=[['cat','חתול'],['dog','כלב'],['apple','תפוח'],['book','ספר'],['sun','שמש'],['house','בית'],['water','מים'],['red','אדום'],['blue','כחול'],['green','ירוק'],['big','גדול'],['small','קטן'],['happy','שמח'],['fish','דג'],['bird','ציפור'],['school','בית ספר'],['three','שלוש'],['ten','עשר'],['mother','אימא'],['friend','חבר']];
+const ENG_G=[
+  {q:'Complete: "I ___ a student."',a:'am',d:['is','are','be']},
+  {q:'Complete: "She ___ happy."',a:'is',d:['am','are','be']},
+  {q:'Complete: "We ___ friends."',a:'are',d:['is','am','be']},
+  {q:'Complete: "This is ___ apple."',a:'an',d:['a','the a','two']},
+  {q:'Complete: "I have two ___."',a:'cats',d:['cat','a cat','cates']},
+  {q:'What comes after "Monday"?',a:'Tuesday',d:['Sunday','Friday','Thursday']}
+];
+GEN.english=()=>{
+  const k=R(0,3);
+  if(k==3){const g=ENG_G[R(0,ENG_G.length-1)];return{q:g.q,a:g.a,o:opts(g.a,g.d),ltr:1}}
+  const [w,h]=VOC[R(0,VOC.length-1)];
+  if(k<2)return{q:`מה פירוש המילה "${w}"?`,a:h,o:opts(h,VOC.map(v=>v[1]))};
+  return{q:`איך אומרים באנגלית "${h}"?`,a:w,o:opts(w,VOC.map(v=>v[0])),ltr:1};
+};
+const SCI=[
+  {q:'מה צמח צריך כדי לגדול?',a:'אור, מים ואוויר',d:['רק חושך','רק אבנים','סוכר ומלח']},
+  {q:'באיזו טמפרטורה מים קופאים?',a:'0 מעלות',d:['50 מעלות','100 מעלות','20 מעלות']},
+  {q:'מים שמתחממים מאוד הופכים ל...',a:'אדים',d:['קרח','אבן','חול']},
+  {q:'מה מגנט מושך אליו?',a:'מסמר מברזל',d:['כפית מעץ','כוס מפלסטיק','דף נייר']},
+  {q:'כמה חושים יש לאדם?',a:'5',d:['3','4','7']},
+  {q:'איזו חיה היא יונק?',a:'לווייתן',d:['כריש','תנין','תרנגולת']},
+  {q:'איזה חלק של הצמח סופג מים מהאדמה?',a:'השורשים',d:['הפרחים','העלים','הפירות']},
+  {q:'כמה רגליים יש לחרק?',a:'6',d:['4','8','10']},
+  {q:'סביב מה כדור הארץ מסתובב?',a:'סביב השמש',d:['סביב הירח','סביב מאדים','הוא לא זז']},
+  {q:'באיזה איבר אנחנו נושמים?',a:'בריאות',d:['בקיבה','בכבד','בעצמות']},
+  {q:'מה הלב עושה בגוף?',a:'מזרים דם לכל הגוף',d:['מעכל אוכל','חושב','שומע קולות']},
+  {q:'מהיכן מגיע הגשם?',a:'מהעננים',d:['מהשמש','מהאדמה','מהירח']},
+  {q:'איזה מצב צבירה הוא קרח?',a:'מוצק',d:['נוזל','גז','אין לו מצב']},
+  {q:'מה עוזר לדג לנשום מתחת למים?',a:'זימים',d:['ריאות','כנפיים','קשקשים']}
+];
+const bank=b=>{let pool=shuf(b);let i=0;return()=>{if(i>=pool.length){pool=shuf(b);i=0}const x=pool[i++];return{q:x.q,a:x.a,o:opts(x.a,x.d),p:x.p}}};
+let hebNext,sciNext;
+const resetBanks=()=>{hebNext=bank(HEB);sciNext=bank(SCI)};
+GEN.hebrew=()=>hebNext();GEN.science=()=>sciNext();
+
+/* ---------- quiz ---------- */
+let Q=null;
+function startQuiz(subj){
+  resetBanks();
+  const subs=subj=='practice'?Object.keys(SUBJ):[subj];
+  const qs=[];const seen=new Set();
+  while(qs.length<10){const s=subs[qs.length%subs.length];const g=GEN[s]();if(seen.has(g.q)&&s!='math')continue;seen.add(g.q);g.s=s;qs.push(g)}
+  Q={subj,qs:subj=='practice'?shuf(qs):qs,i:0,ok:0,lock:false};
+  drawQ();
+}
+function drawQ(){
+  const el=$('quiz');const t=Q.subj=='practice'?{n:'תרגול ומשימות',ic:'✏️',c:'var(--coral)'}:SUBJ[Q.subj];
+  if(Q.i>=Q.qs.length){
+    const pct=Q.ok*10;
+    if(Q.ok==10){S.perfect++;save()}
+    el.innerHTML=`<div class="center"><div class="big">${Q.ok}/10</div><h2 style="margin:12px 0">${pct>=90?'מצוין! 🎉':pct>=70?'כל הכבוד! 👏':pct>=50?'יפה מאוד, ממשיכים להתאמן 💪':'לא נורא, מנסים שוב! 🌱'}</h2>
+    <p>הרווחת ${Q.ok} כוכבים בשיעור הזה ⭐</p>
+    <div class="row"><button class="btn" id="again">שיעור נוסף</button><a class="btn alt" href="#home" style="display:inline-grid;place-items:center;text-decoration:none;border-radius:14px;padding:8px 16px">חזרה לבית</a></div></div>`;
+    $('again').onclick=()=>startQuiz(Q.subj);return;
+  }
+  const g=Q.qs[Q.i],st=SUBJ[g.s];
+  el.style.setProperty('--c',t.c);
+  el.innerHTML=`<div class="qtop"><span>${t.ic} ${t.n}${Q.subj=='practice'?' · '+st.n:''}</span><span>שאלה ${Q.i+1} מתוך 10 · ⭐ ${Q.ok}</span></div>
+  <div class="prog"><i style="width:${Q.i*10}%"></i></div>
+  ${g.p?`<div class="passage"><b>קראו את הסיפור:</b><br>${esc(PASSAGE)}</div>`:''}
+  <div class="q"${g.ltr&&/^[A-Z]/.test(g.q)?' dir="ltr" style="text-align:left"':''}>${esc(g.q)}</div>
+  <div class="opts">${g.o.map((o,k)=>`<button data-k="${k}"${g.ltr?' dir="ltr"':''}>${esc(o)}</button>`).join('')}</div>
+  <div class="fb" id="fb" aria-live="polite"></div>
+  <div class="row" style="justify-content:flex-start"><button class="btn" id="next" hidden>${Q.i==9?'לסיכום':'לשאלה הבאה ←'}</button></div>`;
+  Q.lock=false;
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(b,g));
+  $('next').onclick=()=>{Q.i++;drawQ()};
+}
+function answer(b,g){
+  if(Q.lock)return;Q.lock=true;
+  const right=g.o[b.dataset.k]==g.a;
+  S.sub[g.s].t++;
+  if(right){Q.ok++;S.sub[g.s].c++;b.classList.add('ok');$('fb').textContent='נכון! +1 ⭐';addStars(1)}
+  else{b.classList.add('no');document.querySelectorAll('.opts button').forEach(x=>{if(g.o[x.dataset.k]==g.a)x.classList.add('ok')});$('fb').textContent='התשובה הנכונה: '+g.a;save();paint()}
+  $('next').hidden=false;$('next').focus();
+}
+
+/* ---------- game ---------- */
+let G=null,gT;
+function gameIdle(){
+  $('game').innerHTML=`<div class="center"><p style="font-size:19px">יש לך <b>60 שניות</b>. עונים נכון על כמה שיותר תרגילי כפל!<br>כל תשובה נכונה = כוכב ⭐</p>
+  <p>השיא שלך: <b>${S.best}</b></p><div class="row"><button class="btn" id="gGo" style="font-size:22px;padding:12px 32px">יוצאים לדרך!</button></div></div>`;
+  $('gGo').onclick=gameStart;
+}
+function gameStart(){G={t:60,s:0};clearInterval(gT);gT=setInterval(()=>{G.t--;const e=$('gTime');if(e)e.textContent=G.t;if(G.t<=0)gameEnd()},1000);gameQ()}
+function gameQ(){
+  const a=R(2,10),b=R(2,10),o=numOpts(a*b);
+  $('game').innerHTML=`<div class="qtop"><span class="timer">⏱️ <span id="gTime">${G.t}</span></span><span>נכונות: ${G.s}</span></div>
+  <div class="q center big" style="margin:20px 0">${a} × ${b}</div><div class="opts">${o.map(v=>`<button>${v}</button>`).join('')}</div>`;
+  $('game').querySelectorAll('.opts button').forEach(btn=>btn.onclick=()=>{
+    if(+btn.textContent==a*b){G.s++;S.sub.math.c++;S.sub.math.t++;addStars(1);gameQ()}
+    else{S.sub.math.t++;save();btn.classList.add('no');btn.disabled=true}
+  });
+}
+function gameEnd(){
+  clearInterval(gT);const rec=G.s>S.best;if(rec)S.best=G.s;save();
+  $('game').innerHTML=`<div class="center"><div class="big">${G.s}</div><h2 style="margin:10px 0">${rec?'שיא חדש! 🏆':'תשובות נכונות'}</h2><div class="row"><button class="btn" id="gGo">עוד סיבוב</button></div></div>`;
+  $('gGo').onclick=gameStart;
+}
+
+/* ---------- schedule ---------- */
+const DAYS=[['ראשון',['עברית','חשבון','אנגלית','מדעים','ספורט']],['שני',['חשבון','עברית','תורה','אמנות','מוזיקה']],['שלישי',['אנגלית','חשבון','מדעים','עברית','מולדת']],['רביעי',['עברית','חשבון','ספורט','כישורי חיים','אנגלית']],['חמישי',['חשבון','מדעים','עברית','מחשבים','אנגלית']],['שישי',['עברית','חשבון','מפגש כיתה']]];
+function drawDays(){const td=new Date().getDay();$('days').innerHTML=DAYS.map((d,i)=>`<div class="day${i==td?' today':''}"><h3>יום ${d[0]}${i==td?' · היום':''}</h3><ol>${d[1].map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('')}
+
+/* ---------- grades & badges ---------- */
+const total=()=>Object.values(S.sub).reduce((s,v)=>s+v.c,0);
+const BADGES=[
+  ['⭐','כוכב ראשון','לזכות בכוכב הראשון',()=>S.stars>=1],
+  ['🌟','10 כוכבים','לצבור 10 כוכבים',()=>S.stars>=10],
+  ['🏆','גביע ראשון','לצבור 25 כוכבים',()=>S.stars>=25],
+  ['💯','שיעור מושלם','10 מתוך 10 בשיעור',()=>S.perfect>=1],
+  ['🔢','אלופת החשבון','30 תשובות נכונות בחשבון',()=>S.sub.math.c>=30],
+  ['📖','קוראת נלהבת','20 תשובות נכונות בעברית',()=>S.sub.hebrew.c>=20],
+  ['🇬🇧','English star','20 תשובות נכונות באנגלית',()=>S.sub.english.c>=20],
+  ['🔬','מדענית צעירה','20 תשובות נכונות במדעים',()=>S.sub.science.c>=20],
+  ['⚡','זריזה','15 נכונות במירוץ הכפל',()=>S.best>=15],
+  ['📝','גיבורת שיעורי הבית','לסיים את כל המשימות',()=>S.hw.length>0&&S.hw.every(h=>h.done)]
+];
+function drawGrades(){
+  $('grs').innerHTML=Object.entries(SUBJ).map(([k,s])=>{const v=S.sub[k],g=v.t?Math.round(v.c/v.t*100):null;
+    return`<div class="gl"><span>${s.ic} ${s.n}</span><div class="bar"><i style="width:${g||0}%;background:${s.c}"></i></div><b>${g==null?'—':g}</b></div>`}).join('');
+  $('bdg').innerHTML=BADGES.map(b=>`<div class="badge${b[3]()?'':' off'}"><div class="ic">${b[0]}</div><b>${b[1]}</b><span>${b[2]}</span></div>`).join('');
+}
+
+/* ---------- homework ---------- */
+function drawHw(){
+  $('hw').innerHTML=S.hw.map(h=>`<li class="${h.done?'done':''}"><input type="checkbox" id="h${h.id}" data-id="${h.id}"${h.done?' checked':''}><label for="h${h.id}">${esc(h.t)}</label><button class="x" data-del="${h.id}" aria-label="מחיקה">✕</button></li>`).join('')||'<li>אין משימות פתוחות 🎉</li>';
+}
+$('hw').addEventListener('change',e=>{const h=S.hw.find(x=>x.id==e.target.dataset.id);if(!h)return;h.done=e.target.checked;
+  if(h.done&&!h.paid){h.paid=true;addStars(2);pop('כל הכבוד! +2 ⭐')}save();drawHw()});
+$('hw').addEventListener('click',e=>{const d=e.target.dataset.del;if(!d)return;S.hw=S.hw.filter(x=>x.id!=d);save();drawHw()});
+$('hwForm').addEventListener('submit',e=>{e.preventDefault();const v=$('hwIn').value.trim();if(!v)return;S.hw.push({id:Date.now(),t:v,done:false,paid:false});$('hwIn').value='';save();drawHw()});
+
+/* ---------- home ---------- */
+const ACTS=[['🎮','משחק לימודי','משחקים וצוברים כוכבים','game'],['✏️','תרגול ומשימות','שאלות מכל המקצועות','practice'],['🗓️','מערכת שעות','מה לומדים בכל יום?','schedule'],['🏅','ציונים ותעודות','כל ההישגים שלך','grades'],['📝','שיעורי בית','המשימות להשלמה','homework']];
+function paint(){
+  $('hStars').textContent='⭐ '+S.stars;$('sStars').textContent=S.stars;$('sCups').textContent=Math.floor(S.stars/25);
+  $('hello').textContent=S.name?`ברוכה הבאה, ${S.name}!`:'ברוכה הבאה!';
+  $('subs').innerHTML=Object.entries(SUBJ).map(([k,s])=>{const v=S.sub[k];return`<a class="sub" href="#${k}" style="background:${s.c};text-decoration:none"><span class="ic">${s.ic}</span><h3>${s.n}</h3><small>${s.d}</small><small>${v.c} תשובות נכונות</small><span class="go">כניסה לשיעור ←</span></a>`}).join('');
+}
+$('acts').innerHTML=ACTS.map(a=>`<a class="act" href="#${a[3]}" style="text-decoration:none;color:inherit"><span class="ic">${a[0]}</span><span><h3>${a[1]}</h3><p>${a[2]}</p></span></a>`).join('');
+$('nameIn').value=S.name;
+$('nameForm').addEventListener('submit',e=>{e.preventDefault();S.name=$('nameIn').value.trim();save();paint();pop('שלום '+(S.name||'')+' 👋')});
+$('reset').onclick=()=>{const b=$('reset');if(b.dataset.sure){S=def();S.gift30=1;save();paint();drawGrades();b.textContent='איפוס כל ההתקדמות';delete b.dataset.sure}else{b.dataset.sure=1;b.textContent='בטוח? לחצו שוב לאיפוס'}};
+
+/* ---------- router ---------- */
+function route(){
+  const h=location.hash.slice(1)||'home';clearInterval(gT);
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+h));
+  if(SUBJ[h]||h=='practice'){$('v-quiz').classList.add('on');startQuiz(h)}
+  else if(h=='game'){$('v-game').classList.add('on');gameIdle()}
+  else if(h=='schedule'){$('v-schedule').classList.add('on');drawDays()}
+  else if(h=='grades'){$('v-grades').classList.add('on');drawGrades()}
+  else if(h=='homework'){$('v-homework').classList.add('on');drawHw()}
+  else{$('v-home').classList.add('on');paint()}
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+if(!S.gift30){S.gift30=1;S.stars+=30;save();setTimeout(()=>pop('🎁 מתנה: 30 כוכבים!'),400)}
+paint();route();
+}
+</script>
+</body>
+</html>
